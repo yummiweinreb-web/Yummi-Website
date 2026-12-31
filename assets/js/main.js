@@ -4,7 +4,8 @@
 
   /* ------- settings: fill in the real details ------- */
   const CONTACT_EMAIL = "yummiweinreb@gmail.com";   // where the form sends to (mailto fallback)
-  const FORM_ENDPOINT = "https://formsubmit.co/ajax/yummiweinreb@gmail.com";   // FormSubmit: sends each message to this inbox
+  const FORM_ENDPOINT = "https://api.web3forms.com/submit";   // Web3Forms: sends each message to yummiweinreb@gmail.com
+  const FORM_KEY = "3d5825c9-aaee-49b9-9c6e-9c45fc8ca216";   // public access key (not a secret)
 
   const root = document.documentElement;
   const body = document.body;
@@ -975,9 +976,9 @@ void main(){
       let sent = false;
       try {
         const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...data, _subject: "פנייה חדשה מהאתר – " + data.name, _template: "table", _captcha: "false" }) });
+          body: JSON.stringify({ access_key: FORM_KEY, subject: "פנייה חדשה מהאתר – " + data.name, from_name: "האתר של יאמי", name: data.name, phone: data.phone || "", email: data.email, message: data.message || "" }) });
         const j = await res.json().catch(() => ({}));
-        sent = res.ok && j.success !== "false";
+        sent = res.ok && j.success === true;
       } catch (_) {}
       if (!sent) {
         say("השליחה לא עברה. נפתחת טיוטת מייל, ואפשר גם לכתוב לי בוואטסאפ.", true);
